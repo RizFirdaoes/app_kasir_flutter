@@ -50,9 +50,9 @@ class _LoginPageState extends State<LoginPage> {
                 ),
                 SizedBox(height: 24),
                 SizedBox(
-                  height: 165,
+                  height: 250,
                   child: Image.asset(
-                    'assets/images/login.png',
+                    'assets/images/logo.png',
                     fit: BoxFit.contain,
                   ),
                 ),

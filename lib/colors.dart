@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static Color primary = Color(0xff3629B7);
+  static Color primary = Color(0xff3E8E7E);
   static Color secondary = Color(0xffCACACA);
   static Color danger = Color(0xffFF383C);
   static Color warning = Color(0xffA56413);

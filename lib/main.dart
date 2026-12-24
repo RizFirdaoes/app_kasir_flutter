@@ -1,11 +1,18 @@
+import 'package:app_kasir/providers/cart_provider.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'pages/login.dart';
 
 import 'package:app_kasir/themes.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(const MainApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => CartProvider(),
+      child: const MainApp(),
+    ),
+  );
 }
 
 class MainApp extends StatelessWidget {

@@ -2,10 +2,12 @@ import 'package:app_kasir/components/components.dart';
 import 'package:app_kasir/models/product_model.dart';
 import 'package:app_kasir/pages/checkout.dart';
 import 'package:app_kasir/pages/product.dart';
+import 'package:app_kasir/providers/cart_provider.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:app_kasir/colors.dart';
+import 'package:provider/provider.dart';
 
 class CashierPage extends StatefulWidget {
   const new({super.key});
@@ -49,6 +51,7 @@ class _CashierPageState extends State<CashierPage> {
   ];
   @override
   Widget build(BuildContext context) {
+    final cart = context.watch<CartProvider>();
     return Scaffold(
       appBar: AppBar(
         title: Text('Kasir'),
@@ -94,49 +97,54 @@ class _CashierPageState extends State<CashierPage> {
           ),
         ],
       ),
-      floatingActionButton: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          GestureDetector(
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => CheckoutPage()),
-              );
-            },
-            child: Container(
-              margin: EdgeInsets.symmetric(horizontal: 24),
-              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              decoration: BoxDecoration(
-                color: AppColors.primary,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Row(
-                spacing: 16,
-                children: [
-                  Icon(LucideIcons.shoppingCart, color: AppColors.white),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+      floatingActionButton: cart.items.isEmpty
+          ? null
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => CheckoutPage()),
+                    );
+                  },
+                  child: Container(
+                    margin: EdgeInsets.symmetric(horizontal: 24),
+                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      spacing: 16,
                       children: [
-                        RegularText.semiBold('3 Item', color: AppColors.white),
-                        RegularText.semiBold(
-                          NumberFormat.currency(
-                            locale: 'id',
-                            symbol: 'Rp ',
-                          ).format(500000),
-                          color: AppColors.white,
+                        Icon(LucideIcons.shoppingCart, color: AppColors.white),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              RegularText.semiBold(
+                                '${cart.items.length} Item',
+                                color: AppColors.white,
+                              ),
+                              RegularText.semiBold(
+                                NumberFormat.currency(
+                                  locale: 'id',
+                                  symbol: 'Rp ',
+                                ).format(cart.totalprice),
+                                color: AppColors.white,
+                              ),
+                            ],
+                          ),
                         ),
+                        Icon(LucideIcons.chevronRight, color: AppColors.white),
                       ],
                     ),
                   ),
-                  Icon(LucideIcons.chevronRight, color: AppColors.white),
-                ],
-              ),
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
